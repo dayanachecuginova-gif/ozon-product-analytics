@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="ru">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Ozon Product Analytics Case — Как увеличить вероятность повторной покупки?</title>
+<style>
+:root{--bg:#f6f7f9;--card:#fff;--fg:#0f172a;--muted:#5b6475;--line:#e2e6ee;--acc:#005bff;--acc-soft:#e6efff;--bad:#d92d3a;--good:#0f9d7a;--warn:#c27a00;
+--r:18px;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0b0f17;--card:#131a26;--fg:#eef2f8;--muted:#9aa6bb;--line:#232d3f;--acc:#5b9bff;--acc-soft:#16264a;--bad:#ff6b76;--good:#38d3ad;--warn:#f0b34a;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0b0f17;--card:#131a26;--fg:#eef2f8;--muted:#9aa6bb;--line:#232d3f;--acc:#5b9bff;--acc-soft:#16264a;--bad:#ff6b76;--good:#38d3ad;--warn:#f0b34a;color-scheme:dark}
+*{box-sizing:border-box}html{scroll-behavior:smooth;scroll-padding-top:calc(64px + env(safe-area-inset-top,0px))}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.55 -apple-system,"Segoe UI",Inter,Roboto,Arial,sans-serif;-webkit-font-smoothing:antialiased}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--bg);z-index:30}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:color-mix(in srgb,var(--bg) 88%,transparent);backdrop-filter:blur(10px);border-bottom:1px solid var(--line)}
+nav .in{max-width:1100px;margin:auto;display:flex;gap:4px;align-items:center;padding:10px 20px;overflow-x:auto;white-space:nowrap}
+nav b{margin-right:14px;font-size:14px}nav a{color:var(--muted);text-decoration:none;font-size:13px;padding:6px 10px;border-radius:99px}
+nav a.on{background:var(--acc-soft);color:var(--acc);font-weight:600}
+#theme{margin-left:auto;border:1px solid var(--line);background:var(--card);color:var(--fg);border-radius:99px;padding:5px 11px;cursor:pointer;font-size:12px}
+section{max-width:1100px;margin:auto;padding:84px 20px 40px;min-height:78vh}
+.eyebrow{font-size:12px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+h1{font-size:clamp(34px,6vw,68px);line-height:1.04;letter-spacing:-.03em;margin:14px 0 18px;max-width:14ch}
+h2{font-size:clamp(26px,4vw,42px);line-height:1.1;letter-spacing:-.02em;margin:10px 0 16px;max-width:22ch}
+p.lead{font-size:18px;color:var(--muted);max-width:60ch}
+.hero{display:grid;grid-template-columns:1.2fr 1fr;gap:40px;align-items:center;min-height:calc(90vh - 70px)}
+.pill{display:inline-block;border:1px solid var(--line);background:var(--card);padding:5px 12px;border-radius:99px;font-size:12.5px;color:var(--muted)}
+.big{background:var(--card);border:1px solid var(--line);border-radius:28px;padding:36px;text-align:center}
+.big .n{font-size:clamp(72px,12vw,150px);font-weight:800;letter-spacing:-.05em;line-height:1;color:var(--acc)}
+.big .l{font-size:20px;font-weight:700;margin-top:6px}.big .s{font-size:13px;color:var(--muted);margin-top:14px}
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:22px}
+.grid{display:grid;gap:14px}.g4{grid-template-columns:repeat(4,1fr)}.g2{grid-template-columns:1fr 1fr}.g3{grid-template-columns:repeat(3,1fr)}
+.win{cursor:pointer;transition:.2s;text-align:left;font:inherit;color:inherit}.win:hover,.win.on{border-color:var(--acc);transform:translateY(-2px)}
+.win .k{font-size:13px;color:var(--muted)}.win .v{font-size:38px;font-weight:800;letter-spacing:-.03em}.win.on .v{color:var(--acc)}
+.bar{height:6px;background:var(--line);border-radius:9px;margin-top:10px;overflow:hidden}.bar i{display:block;height:100%;background:var(--acc);width:0;transition:width 1s cubic-bezier(.2,.8,.2,1)}
+.note{border-left:3px solid var(--acc);padding:4px 0 4px 14px;color:var(--muted);margin:20px 0;max-width:70ch}
+.note.warn{border-color:var(--warn)}.note b{color:var(--fg)}
+.stat{font-size:clamp(34px,5vw,54px);font-weight:800;letter-spacing:-.03em;line-height:1}.stat small{display:block;font-size:13px;font-weight:500;color:var(--muted);letter-spacing:0;margin-top:8px}
+.row{display:grid;grid-template-columns:110px 1fr 74px;gap:12px;align-items:center;margin:11px 0;font-size:14px}
+.track{height:34px;background:var(--line);border-radius:9px;overflow:hidden;position:relative}
+.fill{height:100%;width:0;border-radius:9px;transition:width 1.1s cubic-bezier(.2,.8,.2,1)}
+.row b{text-align:right;font-variant-numeric:tabular-nums}.base{position:absolute;top:-3px;bottom:-3px;width:0;border-left:2px dashed var(--fg);opacity:.55}
+.tog{display:inline-flex;border:1px solid var(--line);border-radius:99px;overflow:hidden;background:var(--card);margin:6px 0 14px}
+.tog button{border:0;background:none;color:var(--muted);padding:7px 14px;font:inherit;font-size:13px;cursor:pointer}.tog button.on{background:var(--acc);color:#fff}
+.delta{display:inline-block;background:color-mix(in srgb,var(--bad) 14%,transparent);color:var(--bad);font-weight:700;border-radius:10px;padding:2px 10px}
+.vs{display:grid;grid-template-columns:1fr auto 1fr;gap:18px;align-items:center;text-align:center}
+.vs .x{font-size:clamp(40px,7vw,76px);font-weight:800;letter-spacing:-.04em}
+svg text{fill:var(--muted);font:12px -apple-system,"Segoe UI",Arial,sans-serif}svg .ln{stroke:var(--line)}
+.chain{display:grid;grid-template-columns:repeat(4,1fr);gap:10px;position:relative}
+.step{cursor:pointer;text-align:left;font:inherit;color:inherit;background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:18px;position:relative;transition:.2s}
+.step:not(:last-child)::after{content:"→";position:absolute;right:-17px;top:50%;transform:translateY(-50%);color:var(--muted);z-index:2;background:var(--bg);width:20px;text-align:center}
+.step.on{border-color:var(--acc);box-shadow:0 0 0 3px var(--acc-soft)}.step .t{font-size:11px;letter-spacing:.1em;text-transform:uppercase;color:var(--acc);font-weight:700}
+.step .q{font-weight:600;margin-top:6px;font-size:15px}
+#detail{margin-top:14px;min-height:96px}
+ul.c{margin:8px 0 0;padding-left:18px;color:var(--muted)}ul.c li{margin:3px 0}
+.dec{display:grid;grid-template-columns:repeat(4,1fr);gap:14px}.dec .card{padding:24px 20px}
+.dec .lab{font-size:13px;color:var(--muted);margin-top:8px}
+footer{max-width:1100px;margin:auto;padding:30px 20px 60px;color:var(--muted);font-size:13px;border-top:1px solid var(--line)}
+.rv{opacity:0;transform:translateY(16px);transition:.7s}.rv.in{opacity:1;transform:none}
+@media (max-width:820px){.hero,.g2,.vs{grid-template-columns:1fr}.g4,.dec{grid-template-columns:1fr 1fr}.g3{grid-template-columns:1fr}.chain{grid-template-columns:1fr}.step:not(:last-child)::after{content:"↓";right:auto;left:50%;top:auto;bottom:-17px;transform:translateX(-50%)}.row{grid-template-columns:78px 1fr 62px}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}html{scroll-behavior:auto}.rv{opacity:1;transform:none}}
+</style>
+</head>
+<body>
+<nav><div class="in"><b>Ozon Case</b>
+<a href="#hero">Старт</a><a href="#question">Вопрос</a><a href="#baseline">Baseline</a><a href="#delivery">Доставка</a><a href="#discount">Скидки</a><a href="#cohorts">Когорты</a><a href="#reasoning">Логика</a><a href="#experiment">Эксперимент</a><a href="#decision">Решение</a>
+<button id="theme" aria-label="Сменить тему">◐ тема</button></div></nav>
+
+<section id="hero"><div class="hero">
+<div class="rv"><span class="pill">Synthetic marketplace dataset · Product Analytics portfolio project</span>
+<h1>Ozon Product Analytics Case</h1>
+<p class="lead">Как увеличить вероятность повторной покупки? Путь от бизнес-вопроса к проверяемому решению: KPI → evidence → insight → hypothesis → experiment → decision.</p>
+<p class="eyebrow" style="margin-top:26px">Данные синтетические и не являются данными Ozon</p></div>
+<div class="big rv"><div class="n">27,5%</div><div class="l">RPR90</div><div class="s">вторая валидная покупка в течение 90 дней после первой</div></div>
+</div></section>
+
+<section id="question"><div class="eyebrow rv">01 · Business question</div>
+<h2 class="rv">Повторная покупка — главный сигнал удержания?</h2>
+<p class="lead rv">Первая покупка показывает, что пользователь решился попробовать. Вторая — что опыт оказался достаточно хорошим, чтобы вернуться. Нажмите на окно, чтобы увидеть логику выбора.</p>
+<div class="grid g4 rv" id="wins" style="margin-top:22px"></div>
+<div class="card rv" id="winText" style="margin-top:14px"></div>
+<div class="note warn rv"><b>Right censoring.</b> В знаменатель RPR90 попадают только пользователи, у которых после первой покупки прошло не менее 90 дней до даты среза. Иначе недавние покупатели занижали бы метрику просто потому, что у них ещё не было времени вернуться.</div></section>
+
+<section id="baseline"><div class="eyebrow rv">02 · Baseline</div>
+<h2 class="rv">Где мы находимся сегодня</h2>
+<div class="grid g4 rv" style="margin-top:22px">
+<div class="card"><div class="stat" data-n="62994">0<small>eligible users: полное 90-дневное окно</small></div></div>
+<div class="card"><div class="stat" data-n="17318">0<small>repeaters: вторая валидная покупка ≤ 90 дней</small></div></div>
+<div class="card"><div class="stat">≈ 78<small>дней — медианное время до второго заказа</small></div></div>
+<div class="card"><div class="stat">48,9%<small>Lifetime RPR (до даты среза)</small></div></div></div>
+<div class="note rv">Valid purchase — заказ со статусом, отличным от «отменён». Возврат не отменяет покупку: пользователь уже совершил заказ.</div></section>
+
+<section id="delivery"><div class="eyebrow rv">03 · Delivery</div>
+<h2 class="rv">Первый заказ — критическая точка опыта</h2>
+<div class="grid g2" style="margin-top:20px;align-items:center">
+<div class="card rv"><div class="tog" id="dTog"><button class="on" data-m="abs">RPR90</button><button data-m="gap">Разрыв к «без задержки»</button></div><div id="dBars"></div></div>
+<div class="rv"><div class="stat">27,9% → 17,9%</div><p style="margin:14px 0"><span class="delta">−10,0 п.п.</span></p>
+<p class="lead" style="font-size:17px">Чем сильнее задержка первой доставки, тем ниже наблюдаемая вероятность повторной покупки.</p>
+<div class="note"><b>Analyst insight.</b> Задержка первой доставки — самый заметный наблюдаемый сигнал среди проверенных факторов.</div>
+<div class="note warn"><b>Это наблюдательная связь, а не доказанная причинность.</b> Задержки могут быть связаны с регионом, продавцом и составом заказа.</div></div></div></section>
+
+<section id="discount"><div class="eyebrow rv">04 · Discount</div>
+<h2 class="rv">Больше скидки ≠ больше повторных покупок</h2>
+<div class="card vs rv" style="margin:22px 0"><div><div class="eyebrow">Скидка 10–20%</div><div class="x" style="color:var(--acc)">29,47%</div></div>
+<div><span class="delta">−3,44 п.п.</span><div class="eyebrow" style="margin-top:8px">vs</div></div>
+<div><div class="eyebrow">Скидка 20%+</div><div class="x" style="color:var(--bad)">26,03%</div></div></div>
+<div class="card rv"><div class="eyebrow" style="margin-bottom:6px">RPR90 по глубине скидки</div><div id="sBars"></div></div>
+<div class="note warn rv"><b>Читать с осторожностью.</b> Размер корзины и category mix различаются между группами, поэтому возможен confounding. Направление «10–20% выше, чем 20%+» сохраняется во всех 12 категориях, но это всё ещё не причинный эффект. Вывод: глубокая скидка не выглядит универсальным рычагом удержания.</div></section>
+
+<section id="cohorts"><div class="eyebrow rv">05 · Cohorts</div>
+<h2 class="rv">RPR90 стабилен — явного роста нет</h2>
+<div class="card rv" style="margin-top:20px"><div id="cReadout" style="min-height:24px;font-weight:600"></div><svg id="cSvg" viewBox="0 0 760 300" width="100%" role="img" aria-label="RPR90 по когортам"></svg></div>
+<div class="note rv">Устойчивого тренда роста не видно: полностью наблюдаемые когорты в основном лежат в диапазоне ≈ 23–33%. Показаны репрезентативные когорты, не все месяцы.</div>
+<div class="note warn rv"><b>Правое цензурирование.</b> Последние когорты не имеют полного 90-дневного окна и не сравниваются. Например, когорта 2025-10 — только 24 eligible users, поэтому она не используется как точка тренда.</div></section>
+
+<section id="reasoning"><div class="eyebrow rv">06 · Analyst reasoning</div>
+<h2 class="rv">От наблюдения к проверяемому действию</h2>
+<div class="chain rv" id="chain" style="margin-top:22px"></div><div class="card" id="detail"></div></section>
+
+<section id="experiment"><div class="eyebrow rv">07 · Experiment</div>
+<h2 class="rv">Как превратить сигнал в проверяемую гипотезу?</h2>
+<div class="tog rv" id="eTog"><button class="on" data-m="c">Control</button><button data-m="t">Treatment</button></div>
+<div class="card rv" id="eCard"></div>
+<div class="grid g3 rv" style="margin-top:14px">
+<div class="card"><div class="eyebrow">Primary metric</div><div class="stat" style="margin-top:8px">RPR90</div></div>
+<div class="card"><div class="eyebrow">Guardrails</div><ul class="c"><li>cancellation rate</li><li>cost per user</li><li>operational cost</li></ul></div>
+<div class="card"><div class="eyebrow">Принцип</div><p style="margin:8px 0 0">Тестируем конкретное изменение пользовательского опыта, а не «доставку вообще».</p></div></div></section>
+
+<section id="decision"><div class="eyebrow rv">08 · Decision</div>
+<h2 class="rv">Что мы знаем и что делаем дальше</h2>
+<div class="dec rv" style="margin-top:22px">
+<div class="card"><div class="stat" style="color:var(--acc)">27,5%</div><div class="lab">baseline RPR90</div></div>
+<div class="card"><div class="stat" style="color:var(--bad)">−10,0</div><div class="lab">п.п. — разрыв по задержке доставки</div></div>
+<div class="card"><div class="stat" style="color:var(--bad)">−3,44</div><div class="lab">п.п. — разрыв 20%+ vs 10–20%</div></div>
+<div class="card"><div class="stat" style="color:var(--good)">A/B</div><div class="lab">следующий шаг</div></div></div>
+<div class="note rv" style="margin-top:22px"><b>Вывод.</b> На текущих наблюдательных данных мы видим устойчивые связи, но не причины. Поэтому следующий шаг — A/B-тест проактивного recovery-сценария после задержки первой доставки, а не пересмотр скидочной политики «по корреляции».</div></section>
+
+<footer>Synthetic marketplace dataset · Product Analytics portfolio project. Все числа получены на синтетических данных и не относятся к реальному Ozon. Ограничения: наблюдательные данные, правое цензурирование, намеренные проблемы качества данных, возможный confounding; сегмент Premium не анализируется из-за практически полного отсутствия Premium-пользователей на момент первого заказа.</footer>
+
+<script>
+const f=(n,d=2)=>n.toFixed(d).replace(".",",");
+const WIN=[["RPR30",11.04,"Слишком рано: часть пользователей возвращается позже, а ранние возвраты чаще связаны с акциями и дозаказами."],["RPR60",20.16,"Промежуточный горизонт: видно, как накапливаются повторные покупки."],["RPR90",27.49,"Primary KPI: достаточно длинное окно для типичного цикла возврата (медиана ≈ 78 дней) и при этом даёт зрелые когорты для сравнения."],["RPR180",41.10,"Показывает «длинный хвост», но дольше ждать и сильнее зависит от цензурирования."]];
+const wins=document.getElementById("wins"),wt=document.getElementById("winText");
+WIN.forEach((w,i)=>{const b=document.createElement("button");b.className="card win"+(i==2?" on":"");b.innerHTML=`<div class="k">${w[0]}</div><div class="v">${f(w[1],1)}%</div><div class="bar"><i data-w="${w[1]*2}"></i></div>`;b.onclick=()=>{document.querySelectorAll(".win").forEach(x=>x.classList.remove("on"));b.classList.add("on");wt.innerHTML=`<b>${w[0]}.</b> ${w[2]}`};wins.appendChild(b)});
+wt.innerHTML=`<b>RPR90.</b> ${WIN[2][2]}`;
+function bars(el,rows,colors,base,mode){el.innerHTML="";rows.forEach((r,i)=>{const val=mode=="gap"?r[1]-rows[0][1]:r[1];const max=mode=="gap"?20:35;const w=Math.abs(val)/max*100;const d=document.createElement("div");d.className="row";d.innerHTML=`<span>${r[0]}</span><div class="track"><div class="fill" style="background:${colors[i]}"></div>${base&&mode!="gap"?`<div class="base" style="left:${base/max*100}%"></div>`:""}</div><b>${mode=="gap"?(val==0?"—":"−"+f(Math.abs(val),2)):f(val)+"%"}</b>`;el.appendChild(d);requestAnimationFrame(()=>setTimeout(()=>d.querySelector(".fill").style.width=w+"%",60))})}
+const DEL=[["Без задержки",27.90],["1–2 дня",25.51],["3–5 дней",22.48],["6+ дней",17.86]],DC=["var(--good)","var(--warn)","#e0702a","var(--bad)"];
+const dEl=document.getElementById("dBars");let dm="abs";const drawD=()=>bars(dEl,DEL,DC,27.49,dm);
+document.querySelectorAll("#dTog button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#dTog button").forEach(x=>x.classList.remove("on"));b.classList.add("on");dm=b.dataset.m;drawD()});
+const DIS=[["Без скидки",27.50],["до 5%",30.81],["5–10%",29.59],["10–20%",29.47],["20%+",26.03]];
+const io=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting){e.target.classList.add("in");e.target.querySelectorAll?.("[data-w]").forEach(i=>i.style.width=i.dataset.w+"%");if(e.target.querySelector?.("#dBars"))drawD();if(e.target.querySelector?.("#sBars"))bars(document.getElementById("sBars"),DIS,["var(--muted)","var(--acc)","var(--acc)","var(--acc)","var(--bad)"],27.49,"abs");e.target.querySelectorAll?.("[data-n]").forEach(c=>{if(c.dataset.done)return;c.dataset.done=1;const t=+c.dataset.n,s=c.querySelector("small").outerHTML;let st=null;const step=ts=>{st=st||ts;const p=Math.min((ts-st)/1100,1);c.innerHTML=Math.round(t*p).toLocaleString("ru-RU")+s;if(p<1)requestAnimationFrame(step)};requestAnimationFrame(step)})}}),{threshold:.25});
+document.querySelectorAll(".rv").forEach(e=>io.observe(e));
+// cohorts
+const CO=[["янв 24",25.79],["мар 24",23.04],["июл 24",28.43],["сен 24",31.73],["янв 25",26.64],["май 25",26.21],["сен 25",30.73]];
+const svg=document.getElementById("cSvg"),ro=document.getElementById("cReadout");
+(function(){const W=760,H=300,L=44,R=20,T=16,B=40,x=i=>L+i*(W-L-R-130)/(CO.length-1),y=v=>H-B-(v-15)/(40-15)*(H-B-T);let s="";
+[20,25,30,35].forEach(v=>s+=`<line class="ln" x1="${L}" x2="${W-R}" y1="${y(v)}" y2="${y(v)}"/><text x="6" y="${y(v)+4}">${v}%</text>`);
+s+=`<line x1="${L}" x2="${W-R}" y1="${y(27.49)}" y2="${y(27.49)}" stroke="var(--fg)" stroke-dasharray="5 4" opacity=".5"/><text x="${W-R-110}" y="${y(27.49)-6}">среднее 27,5%</text>`;
+const cx=W-R-110;s+=`<rect x="${cx}" y="${T}" width="110" height="${H-B-T}" fill="var(--warn)" opacity=".12"/><text x="${cx+8}" y="${T+16}">окт 25+</text><text x="${cx+8}" y="${T+32}">цензурировано</text>`;
+s+=`<polyline fill="none" stroke="var(--acc)" stroke-width="2.5" points="${CO.map((c,i)=>x(i)+","+y(c[1])).join(" ")}"/>`;
+CO.forEach((c,i)=>s+=`<g class="pt" data-i="${i}" tabindex="0" style="cursor:pointer"><circle cx="${x(i)}" cy="${y(c[1])}" r="18" fill="transparent"/><circle cx="${x(i)}" cy="${y(c[1])}" r="6" fill="var(--bg)" stroke="var(--acc)" stroke-width="3"/><text x="${x(i)}" y="${H-14}" text-anchor="middle">${c[0]}</text></g>`);
+svg.innerHTML=s;const show=i=>ro.textContent=`Когорта ${CO[i][0]}: RPR90 ${f(CO[i][1])}%`;svg.querySelectorAll(".pt").forEach(g=>{const i=+g.dataset.i;g.onmouseenter=g.onfocus=g.onclick=()=>show(i)});ro.textContent="Наведите на точку когорты"})();
+// reasoning
+const ST=[["Observation","Первая доставка 6+ дней → RPR90 17,86%","Среди проверенных факторов задержка первой доставки даёт самый заметный разрыв: 27,90% без задержки против 17,86% при задержке 6+ дней.","Ограничение: связь наблюдательная; регион, продавец и состав заказа могут влиять и на задержку, и на возврат."],["Hypothesis","Негативный post-order experience снижает вероятность возвращения","Если плохой опыт первого заказа сам по себе снижает возврат, то смягчение этого опыта должно повышать RPR90 у пострадавших пользователей.","Альтернатива: часть разрыва объясняется составом пользователей, а не доставкой."],["Product action","Проактивный recovery experience","Своевременное уведомление о задержке, обновлённая дата, понятная компенсация. Действие запускается при риске или фактической существенной задержке.","Риск: стоимость компенсаций и привыкание пользователей к бонусам."],["Experiment","A/B test","Случайное разделение пользователей с задержанным первым заказом на control и treatment. Primary — RPR90, guardrails — cancellation rate и стоимость.","Нужен достаточный размер выборки и ожидание 90 дней для зрелого RPR90."]];
+const ch=document.getElementById("chain"),dt=document.getElementById("detail");
+const sd=i=>{ch.querySelectorAll(".step").forEach((s,j)=>s.classList.toggle("on",i==j));dt.innerHTML=`<div class="eyebrow">${ST[i][0]}</div><p style="margin:8px 0">${ST[i][2]}</p><p style="margin:0;color:var(--muted)">${ST[i][3]}</p>`};
+ST.forEach((s,i)=>{const b=document.createElement("button");b.className="step";b.innerHTML=`<div class="t">${s[0]}</div><div class="q">${s[1]}</div>`;b.onclick=()=>sd(i);ch.appendChild(b)});sd(0);
+// experiment
+const EX={c:["CONTROL","Стандартный post-order experience.","Пользователь получает обычные статусы заказа и стандартную коммуникацию, даже если доставка задерживается."],t:["TREATMENT","Проактивный recovery scenario при риске задержки или существенной задержке.","Пользователь заранее узнаёт о задержке, получает обновлённую дату и понятное предложение компенсации."]};
+const eC=document.getElementById("eCard"),eS=k=>eC.innerHTML=`<div class="eyebrow" style="color:${k=="t"?"var(--acc)":"var(--muted)"}">${EX[k][0]}</div><h3 style="margin:8px 0;font-size:22px">${EX[k][1]}</h3><p style="margin:0;color:var(--muted)">${EX[k][2]}</p>`;eS("c");
+document.querySelectorAll("#eTog button").forEach(b=>b.onclick=()=>{document.querySelectorAll("#eTog button").forEach(x=>x.classList.remove("on"));b.classList.add("on");eS(b.dataset.m)});
+// nav spy + theme
+const links=[...document.querySelectorAll("nav a")];const sp=new IntersectionObserver(es=>es.forEach(e=>{if(e.isIntersecting)links.forEach(a=>a.classList.toggle("on",a.getAttribute("href")=="#"+e.target.id))}),{rootMargin:"-45% 0px -50% 0px"});document.querySelectorAll("section").forEach(s=>sp.observe(s));
+document.getElementById("theme").onclick=()=>{const r=document.documentElement,d=r.dataset.theme=="dark"||(!r.dataset.theme&&matchMedia("(prefers-color-scheme:dark)").matches);r.dataset.theme=d?"light":"dark"};
+</script>
+</body>
+</html>
